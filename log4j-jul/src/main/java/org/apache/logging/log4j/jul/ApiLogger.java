@@ -132,12 +132,34 @@ public class ApiLogger extends Logger {
     @Override
     public void addHandler(Handler handler) throws SecurityException {
         LOGGER.warn(MUTATOR_DISABLED, "addHandler", handler);
+        doAddHandler(handler);
+    }
+
+    /**
+     * Provides access to {@link Logger#addHandler(Handler)}.
+     * <p>
+     *   This method should be called by all {@link #addHandler} implementations to check permissions.
+     * </p>
+     * @see Logger#addHandler(Handler)
+     */
+    protected void doAddHandler(final Handler handler) throws SecurityException {
         super.addHandler(handler);
     }
 
     @Override
     public void removeHandler(Handler handler) throws SecurityException {
         LOGGER.warn(MUTATOR_DISABLED, "removeHandler", handler);
+        doRemoveHandler(handler);
+    }
+
+    /**
+     * Provides access to {@link Logger#removeHandler(Handler)}.
+     * <p>
+     *   This method should be called by all {@link #removeHandler} implementations to check permissions.
+     * </p>
+     * @see Logger#removeHandler(Handler)
+     */
+    protected void doRemoveHandler(final Handler handler) throws SecurityException {
         super.removeHandler(handler);
     }
 

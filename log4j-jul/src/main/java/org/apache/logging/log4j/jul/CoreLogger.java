@@ -16,6 +16,7 @@
  */
 package org.apache.logging.log4j.jul;
 
+import java.util.logging.Handler;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.apache.logging.log4j.core.config.Configurator;
@@ -78,6 +79,27 @@ public class CoreLogger extends ApiLogger {
     @Override
     public synchronized boolean getUseParentHandlers() {
         return logger.isAdditive();
+    }
+
+    /**
+     * Records the handler without warning. {@code CoreLogger} uses Log4j Core
+     * {@link org.apache.logging.log4j.core.Appender Appenders} instead of JUL {@link Handler Handlers},
+     * but the handler is still recorded for compatibility with code that inspects handlers
+     * (e.g., {@code SLF4JBridgeHandler.install()}).
+     */
+    @Override
+    public void addHandler(final Handler handler) {
+        doAddHandler(handler);
+    }
+
+    /**
+     * Removes the handler without warning. {@code CoreLogger} uses Log4j Core
+     * {@link org.apache.logging.log4j.core.Appender Appenders} instead of JUL {@link Handler Handlers},
+     * but the handler is still removed for compatibility with code that inspects handlers.
+     */
+    @Override
+    public void removeHandler(final Handler handler) {
+        doRemoveHandler(handler);
     }
 
     @Override
